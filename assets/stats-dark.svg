@@ -10,11 +10,11 @@
 <text x="1168" y="48" font-size="13" fill="#8b949e" text-anchor="end" class="m">updated Nov 30, 2026</text>
 <g class="tile" style="animation-delay:0.10s">
           <rect x="32" y="76" width="200" height="96" rx="12" fill="#161b22" stroke="#30363d"/>
-          <text x="50" y="124" font-size="30" font-weight="800" fill="url(#num)">9,427</text>
+          <text x="50" y="124" font-size="30" font-weight="800" fill="url(#num)">9,428</text>
           <text x="50" y="150" font-size="13" fill="#8b949e">contributions since 2019</text></g>
 <g class="tile" style="animation-delay:0.18s">
           <rect x="244" y="76" width="200" height="96" rx="12" fill="#161b22" stroke="#30363d"/>
-          <text x="262" y="124" font-size="30" font-weight="800" fill="url(#num)">525</text>
+          <text x="262" y="124" font-size="30" font-weight="800" fill="url(#num)">526</text>
           <text x="262" y="150" font-size="13" fill="#8b949e">contributions this year</text></g>
 <g class="tile" style="animation-delay:0.26s">
           <rect x="456" y="76" width="200" height="96" rx="12" fill="#161b22" stroke="#30363d"/>
