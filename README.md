@@ -22,14 +22,14 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=laravel,php,vue,nuxtjs,ts,js,tailwind,vite&theme=dark">
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=laravel,php,vue,nuxtjs,ts,js,tailwind,vite&theme=light">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=laravel%2Cphp%2Cvue%2Cnuxtjs%2Cts%2Cjs%2Ctailwind%2Cvite&theme=dark">
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=laravel%2Cphp%2Cvue%2Cnuxtjs%2Cts%2Cjs%2Ctailwind%2Cvite&theme=light">
   <img alt="Laravel, PHP, Vue, Nuxt, TypeScript, JavaScript, Tailwind, Vite" src="https://skillicons.dev/icons?i=laravel,php,vue,nuxtjs,ts,js,tailwind,vite&theme=dark">
 </picture>
 <br/>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=mysql,postgres,redis,docker,nginx,linux,git,github&theme=dark">
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=mysql,postgres,redis,docker,nginx,linux,git,github&theme=light">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=mysql%2Cpostgres%2Credis%2Cdocker%2Cnginx%2Clinux%2Cgit%2Cgithub&theme=dark">
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=mysql%2Cpostgres%2Credis%2Cdocker%2Cnginx%2Clinux%2Cgit%2Cgithub&theme=light">
   <img alt="MySQL, PostgreSQL, Redis, Docker, Nginx, Linux, Git, GitHub" src="https://skillicons.dev/icons?i=mysql,postgres,redis,docker,nginx,linux,git,github&theme=dark">
 </picture>
 </p>

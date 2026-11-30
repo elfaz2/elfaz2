@@ -106,6 +106,8 @@ def fetch():
 
     langs = {}
     for repo in base["repositories"]["nodes"]:
+        if repo["name"] == USER:  # this profile repo (generator script) is not real work
+            continue
         for e in repo["languages"]["edges"]:
             n = e["node"]["name"]
             langs.setdefault(n, [0, e["node"]["color"]])[0] += e["size"]
@@ -318,7 +320,7 @@ def terminal(t):
 # --------------------------------------------------------------------------- stats
 
 def stats(t, d):
-    W, H = 1200, 520
+    W, H = 1200, 310
     style = f"""text{{font-family:{SANS}}} .m{{font-family:{MONO}}}
     .tile{{opacity:0;animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}}
     @keyframes up{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:none}}}}
@@ -354,19 +356,6 @@ def stats(t, d):
           <rect x="{lx + 110}" y="{y - 9}" width="0" height="8" rx="4" fill="{color}">
             <animate attributeName="width" from="0" to="{(lw - 170) * w / lw:.1f}" begin="{.4 + i * .1:.2f}s" dur="1.1s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1"/></rect>''')
 
-    # contribution heatmap (last 12 months), revealed as a wave
-    weeks = d["weeks"][-53:]
-    cell, gap = 17, 4
-    gx = (W - len(weeks) * (cell + gap) + gap) / 2
-    gy = 330
-    body.append(f'<text x="32" y="{gy - 16}" font-size="15" font-weight="700" fill="{t["text"]}">Last 12 months</text>')
-    body.append(f'<text x="{W - 32}" y="{gy - 16}" font-size="12" fill="{t["muted"]}" text-anchor="end">{fmt(d["last_year"])} contributions</text>')
-    for wi, week in enumerate(weeks):
-        for day in week["contributionDays"]:
-            di = dt.date.fromisoformat(day["date"]).isoweekday() % 7
-            lvl = LEVEL.get(day["contributionLevel"], 0)
-            body.append(f'<rect class="c" style="animation-delay:{.6 + wi * .025 + di * .02:.3f}s" x="{gx + wi * (cell + gap):.1f}" '
-                        f'y="{gy + di * (cell + gap)}" width="{cell}" height="{cell}" rx="4" fill="{t["heat"][lvl]}"/>')
     return svg(W, H, "\n".join(body), style, defs)
 
 
