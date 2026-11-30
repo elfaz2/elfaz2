@@ -7,13 +7,43 @@ Writes assets/*-dark.svg and assets/*-light.svg.
 """
 import datetime as dt
 import json
+import base64
 import os
+import time
+from urllib.parse import urlparse
 import urllib.request
 from html import escape
 
 USER = "elfaz2"
 NAME = "Elfaz Aklilu"
-FEATURED = ["vue-3d-dice-roller", "bemo-draggable-task"]
+# Showcase of shipped work. Screenshots live in assets/shots/<slug>.jpg and are
+# embedded into the SVG cards (GitHub's image proxy blocks external images in SVG).
+WORK = [
+    dict(slug="gebeta", name="Gebeta RMS", url="https://gebeta.one", role="Founder · Technical Lead",
+         desc="The operating system for restaurants, hotels and service businesses: POS, orders, inventory, finance, staff and analytics in one platform. Runs on the local network and syncs to the cloud.",
+         tags=["SaaS", "POS", "Offline-first", "Multi-branch"]),
+    dict(slug="plr", name="PLR.me", url="https://www.plr.me", role="Full-stack engineering",
+         desc="PLR content and AI creation hub for coaches: 18,000+ expert-written courses, ebooks and workshops for 600,000+ creators.",
+         tags=["Content platform", "AI", "Subscriptions"]),
+    dict(slug="drcs", name="UNHCR Ethiopia DRCS", url="https://drcs.unhcr-eth.org", role="Full-stack engineering",
+         desc="Digital Request and Complaint System for refugees and asylum-seekers in Ethiopia: complaints, service requests and appointments.",
+         tags=["Humanitarian", "Case management", "Multilingual"]),
+    dict(slug="gebtual", name="Gebtual", url="https://gebtual.com", role="Product · Engineering",
+         desc="Payment verification: upload a receipt and instantly know whether the payment is real or fake. Works on the web and in Telegram.",
+         tags=["Fintech", "Telebirr", "Telegram bot"]),
+    dict(slug="bekur", name="Bekur Guide", url="https://bekurguide.com", role="Full-stack engineering",
+         desc="Hospitality guide for Addis Ababa: discover hotels, cafés, restaurants, cinemas, events and shops in one place.",
+         tags=["Marketplace", "Listings", "Events"]),
+    dict(slug="ethiogames", name="Ethio Games", url="https://ethiogames.com", role="Full-stack engineering",
+         desc="Online games platform. Play in the browser at ethiogames.com.",
+         tags=["Games", "Realtime"]),
+    dict(slug="escaperoom", name="Brooklyn Partners Escape Room", url="https://escaperoom.brooklynpartners.com", role="Full-stack engineering",
+         desc="Cyber escape room: a gamified security-awareness experience where teams solve cybersecurity puzzles against the clock.",
+         tags=["Gamification", "Security awareness"]),
+    dict(slug="challenges", name="Brooklyn Partners Challenges", url="https://challenges.brooklynpartners.com", role="Full-stack engineering",
+         desc="Cyber Security Community: security-awareness challenges with Google and Microsoft sign-in and passwordless magic links.",
+         tags=["E-learning", "SSO", "Magic links"]),
+]
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets")
 
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
@@ -50,8 +80,15 @@ def gql(query, **variables):
         data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={"Authorization": f"bearer {os.environ['GH_TOKEN']}", "User-Agent": "profile-builder"},
     )
-    with urllib.request.urlopen(req, timeout=30) as r:
-        body = json.load(r)
+    for attempt in range(4):  # GitHub's API occasionally drops connections
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = json.load(r)
+            break
+        except OSError:
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
     if "errors" in body:
         raise RuntimeError(body["errors"])
     return body["data"]
@@ -129,7 +166,6 @@ def fetch():
         years=today.year - min(years),
         langs=top,
         weeks=recent["weeks"],
-        projects=[repos[n] for n in FEATURED if n in repos],
     )
 
 
@@ -217,7 +253,7 @@ def hero(t):
       <text x="108" y="92" font-size="14" font-weight="600" fill="{t['text']}">Available for remote &amp; freelance work</text>
     </g>''')
     body.append(f'<text class="up" style="animation-delay:.25s" x="66" y="190" font-size="78" font-weight="800" letter-spacing="-2" fill="url(#name)">{NAME}</text>')
-    body.append(f'<text class="up" style="animation-delay:.4s" x="70" y="238" font-size="24" font-weight="500" fill="{t["text"]}" opacity=".9">Fullstack Developer · Laravel · Vue · Nuxt</text>')
+    body.append(f'<text class="up" style="animation-delay:.4s" x="70" y="238" font-size="24" font-weight="500" fill="{t["text"]}" opacity=".9">Senior Full-Stack Engineer · Laravel · Vue · Nuxt</text>')
 
     # rotating "I build ..." line, monospace so the prefix width is exact
     fs, cw = 22, 22 * 0.6
@@ -229,7 +265,7 @@ def hero(t):
 
     # chips
     x = 70
-    for i, chip in enumerate(["8+ years", "30+ projects", "Addis Ababa · GMT+3"]):
+    for i, chip in enumerate(["8+ years", "20+ products", "Founder @ Cosmic Technologies"]):
         w = len(chip) * 8.4 + 28
         body.append(f'''<g class="up" style="animation-delay:{.7 + i * .12:.2f}s">
           <rect x="{x}" y="320" width="{w:.0f}" height="32" rx="8" fill="{t['panel']}" fill-opacity=".85" stroke="{t['border']}"/>
@@ -260,13 +296,14 @@ def hero(t):
 
 TERMINAL = [
     ("cmd", "whoami"),
-    ("out", [("a1", "Elfaz Aklilu"), ("tx", " — Fullstack Developer (Laravel · Vue · Nuxt)")]),
+    ("out", [("a1", "Elfaz Aklilu"), ("tx", " — Senior Full-Stack Engineer, Founder of Cosmic Technologies")]),
     ("cmd", "cat about.yml"),
-    ("out", [("a2", "experience"), ("tx", ": 8+ years, 30+ projects shipped")]),
-    ("out", [("a2", "focus"), ("tx", ":      SaaS, restaurant & food-ordering platforms, dashboards")]),
+    ("out", [("a2", "experience"), ("tx", ": 8+ years, 20+ products & projects in production")]),
+    ("out", [("a2", "focus"), ("tx", ":      SaaS, multi-tenancy, business systems, APIs, offline-first")]),
     ("out", [("a2", "backend"), ("tx", ":    Laravel, PHP, MySQL, PostgreSQL, Redis, queues")]),
     ("out", [("a2", "frontend"), ("tx", ":   Vue 3, Nuxt, TypeScript, Tailwind")]),
-    ("out", [("a2", "based_in"), ("tx", ":   Addis Ababa, Ethiopia — working with teams worldwide")]),
+    ("out", [("a2", "based_in"), ("tx", ":   Addis Ababa, Ethiopia — working remotely")]),
+    ("out", [("a2", "website"), ("tx", ":    "), ("a1", "elfazaklilu.com")]),
     ("cmd", "php artisan deploy --env=production"),
     ("out", [("mu", "  ▸ building assets ........ "), ("a1", "done")]),
     ("out", [("mu", "  ▸ running migrations ..... "), ("a1", "done")]),
@@ -359,46 +396,142 @@ def stats(t, d):
     return svg(W, H, "\n".join(body), style, defs)
 
 
-# --------------------------------------------------------------------------- project cards
+# --------------------------------------------------------------------------- showcase
 
-def wrap(text, width):
+def wrap(text, width, max_lines=3):
     lines, cur = [], ""
     for word in text.split():
-        if len(cur) + len(word) + 1 > width:
+        if cur and len(cur) + len(word) + 1 > width:
             lines.append(cur)
             cur = word
         else:
             cur = f"{cur} {word}".strip()
     lines.append(cur)
-    return lines[:2]
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = lines[-1].rstrip(".,") + "…"
+    return lines
 
 
-def project(t, r):
-    W, H = 580, 170
-    lang = (r.get("primaryLanguage") or {}).get("name") or "Vue"
-    color = LANG_COLORS.get(lang, t["a1"])
-    style = f"""text{{font-family:{SANS}}} .sheen{{animation:sheen 4s ease-in-out infinite}}
-    @keyframes sheen{{0%{{transform:translateX(-200px)}}60%,100%{{transform:translateX({W + 200}px)}}}}"""
-    defs = f"""<clipPath id="k"><rect width="{W}" height="{H}" rx="14"/></clipPath>
-    <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="{t['a1']}" stop-opacity="0"/><stop offset=".5" stop-color="{t['a1']}"/><stop offset="1" stop-color="{t['a1']}" stop-opacity="0"/></linearGradient>"""
-    body = [f'<g clip-path="url(#k)"><rect width="{W}" height="{H}" fill="{t["panel"]}"/>',
-            f'<rect class="sheen" x="0" y="0" width="200" height="3" fill="url(#sh)"/></g>',
-            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" stroke="{t["border"]}"/>',
-            f'<path transform="translate(24 26) scale(1.15)" fill="{t["muted"]}" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>',
-            f'<text x="52" y="41" font-size="19" font-weight="700" fill="{t["a1"]}">{escape(r["name"])}</text>']
-    for i, line in enumerate(wrap(r.get("description") or "", 62)):
-        body.append(f'<text x="24" y="{76 + i * 22}" font-size="14" fill="{t["text"]}" opacity=".85">{escape(line)}</text>')
-    y = H - 28
-    body.append(f'<circle cx="30" cy="{y - 5}" r="6" fill="{color}"/><text x="42" y="{y}" font-size="13" fill="{t["muted"]}">{escape(lang)}</text>')
-    body.append(f'<text x="{60 + len(lang) * 8}" y="{y}" font-size="13" fill="{t["muted"]}">★ {r["stargazerCount"]}</text>')
-    x = W - 24
-    for tp in reversed([n["topic"]["name"] for n in r["repositoryTopics"]["nodes"]][:3]):
-        w = len(tp) * 7 + 20
-        x -= w
-        body.append(f'<rect x="{x}" y="{y - 17}" width="{w}" height="24" rx="12" fill="{t["a2"]}" fill-opacity=".12"/>'
-                    f'<text x="{x + w / 2}" y="{y}" font-size="12" fill="{t["a2"]}" text-anchor="middle">{escape(tp)}</text>')
-        x -= 8
-    return svg(W, H, "\n".join(body), style, defs)
+def shot_uri(slug):
+    path = os.path.join(OUT, "shots", f"{slug}.jpg")
+    if not os.path.exists(path):
+        return None
+    with open(path, "rb") as f:
+        return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
+
+
+def browser(t, x, y, w, h, p):
+    """A browser window with the screenshot slowly drifting inside it."""
+    bar = 34
+    host = urlparse(p["url"]).netloc.removeprefix("www.")
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>',
+           f'<path d="M{x + 12} {y}H{x + w - 12}a12 12 0 0 1 12 12V{y + bar}H{x}V{y + 12}a12 12 0 0 1 12-12Z" fill="{t["bg"]}"/>']
+    for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
+        out.append(f'<circle cx="{x + 18 + i * 16}" cy="{y + bar / 2}" r="5" fill="{c}"/>')
+    uw = min(w - 140, 320)
+    ux = x + (w - uw) / 2
+    out.append(f'<rect x="{ux}" y="{y + 7}" width="{uw}" height="20" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>'
+               f'<text x="{ux + uw / 2}" y="{y + 21}" font-size="11" fill="{t["muted"]}" text-anchor="middle" class="m">🔒 {escape(host)}</text>')
+    iy, ih = y + bar, h - bar
+    out.append(f'<clipPath id="v"><path d="M{x} {iy}H{x + w}V{y + h - 12}a12 12 0 0 1-12 12H{x + 12}a12 12 0 0 1-12-12Z"/></clipPath>')
+    uri = shot_uri(p["slug"])
+    out.append(f'<g clip-path="url(#v)">')
+    if uri:
+        out.append(f'<image class="kb" href="{uri}" x="{x}" y="{iy}" width="{w}" height="{w * 900 / 1440:.0f}" preserveAspectRatio="xMidYMin slice"/>')
+        out.append(f'<rect class="glare" x="{x - 300}" y="{iy}" width="200" height="{ih}" fill="url(#glare)"/>')
+    else:  # no screenshot: branded placeholder
+        out.append(f'<rect x="{x}" y="{iy}" width="{w}" height="{ih}" fill="url(#ph)"/>')
+        for i in range(14):
+            cx_, cy_ = x + (i * 97) % w, iy + (i * 53) % ih
+            out.append(f'<rect x="{cx_}" y="{cy_}" width="22" height="22" rx="5" fill="#fff" opacity=".12" class="fl" style="animation-delay:{-i * .7:.1f}s"/>')
+        out.append(f'<text x="{x + w / 2}" y="{iy + ih / 2 - 4}" font-size="{min(46, w / 10):.0f}" font-weight="800" fill="#fff" text-anchor="middle">{escape(p["name"])}</text>'
+                   f'<text x="{x + w / 2}" y="{iy + ih / 2 + 28}" font-size="15" fill="#fff" opacity=".85" text-anchor="middle" class="m">{escape(host)}</text>')
+    out.append('</g>')
+    return "\n".join(out)
+
+
+def card_style(w):
+    return f"""text{{font-family:{SANS}}} .m{{font-family:{MONO}}}
+    .kb{{transform-box:fill-box;transform-origin:50% 0;animation:kb 16s ease-in-out infinite alternate}}
+    @keyframes kb{{from{{transform:scale(1)}}to{{transform:scale(1.07) translateY(-1.5%)}}}}
+    .glare{{animation:glare 7s ease-in-out infinite}}
+    @keyframes glare{{0%,70%{{transform:translateX(0)}}100%{{transform:translateX({w + 600}px)}}}}
+    .fl{{animation:fl 6s ease-in-out infinite alternate}}
+    @keyframes fl{{to{{transform:translateY(-14px) rotate(20deg)}}}}
+    .in{{opacity:0;animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}}
+    @keyframes in{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}"""
+
+
+def card_defs(t):
+    return f"""<linearGradient id="glare" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset=".5" stop-color="#ef4444"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="{t['a1']}"/><stop offset="1" stop-color="{t['a2']}"/></linearGradient>"""
+
+
+def chips(t, x, y, tags, max_x):
+    out = []
+    for tag in tags:
+        w = len(tag) * 7 + 22
+        if x + w > max_x:
+            break
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="12" fill="{t["a1"]}" fill-opacity=".12" stroke="{t["a1"]}" stroke-opacity=".3"/>'
+                   f'<text x="{x + w / 2}" y="{y + 16}" font-size="12" fill="{t["a1"]}" text-anchor="middle">{escape(tag)}</text>')
+        x += w + 8
+    return "".join(out)
+
+
+def visit(t, x, y):
+    return (f'<rect x="{x}" y="{y}" width="112" height="32" rx="16" fill="url(#acc)"/>'
+            f'<text x="{x + 56}" y="{y + 21}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Visit site ↗</text>')
+
+
+def cta(t):
+    """Closing tile that points to the personal site."""
+    W, H = 590, 520
+    a, b = "M0 380 C150 340 300 420 590 370 V520 H0Z", "M0 370 C200 420 380 330 590 390 V520 H0Z"
+    body = f"""<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{t['bg']}" stroke="{t['border']}"/>
+    <clipPath id="cc"><rect width="{W}" height="{H}" rx="18"/></clipPath>
+    <g clip-path="url(#cc)"><path d="{a}" fill="url(#acc)" opacity=".35"><animate attributeName="d" values="{a};{b};{a}" dur="8s" repeatCount="indefinite"/></path>
+    <path d="{b}" fill="url(#acc)" opacity=".6"><animate attributeName="d" values="{b};{a};{b}" dur="6s" repeatCount="indefinite"/></path></g>
+    <text class="in" x="44" y="120" font-size="15" font-weight="700" fill="{t['a1']}">20+ PRODUCTS · 8+ YEARS</text>
+    <text class="in" style="animation-delay:.15s" x="44" y="176" font-size="38" font-weight="800" letter-spacing="-1" fill="{t['text']}">There's more where</text>
+    <text class="in" style="animation-delay:.25s" x="44" y="222" font-size="38" font-weight="800" letter-spacing="-1" fill="{t['text']}">that came from.</text>
+    <text class="in" style="animation-delay:.35s" x="44" y="266" font-size="15.5" fill="{t['text']}" opacity=".8">Case studies, how I think about systems, and how to work together.</text>
+    <g class="in" style="animation-delay:.5s"><rect x="44" y="300" width="226" height="44" rx="22" fill="url(#acc)"/>
+    <text x="157" y="328" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">elfazaklilu.com ↗</text></g>"""
+    return svg(W, H, body, card_style(W), card_defs(t))
+
+
+def spotlight(t, p):
+    """Wide card for the flagship project."""
+    W, H = 1200, 470
+    body = [f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{t["bg"]}" stroke="{t["border"]}"/>',
+            browser(t, 28, 28, 700, H - 56, p)]
+    tx = 768
+    body.append(f'<g class="in" style="animation-delay:.2s"><rect x="{tx}" y="44" width="92" height="24" rx="12" fill="{t["a3"]}" fill-opacity=".15"/>'
+                f'<text x="{tx + 46}" y="60" font-size="12" font-weight="700" fill="{t["a3"]}" text-anchor="middle">★ FLAGSHIP</text></g>')
+    body.append(f'<text class="in" style="animation-delay:.3s" x="{tx}" y="118" font-size="40" font-weight="800" letter-spacing="-1" fill="{t["text"]}">{escape(p["name"])}</text>')
+    body.append(f'<text class="in" style="animation-delay:.4s" x="{tx}" y="150" font-size="14" font-weight="600" fill="{t["a1"]}">{escape(p["role"])}</text>')
+    for i, line in enumerate(wrap(p["desc"], 44, 6)):
+        body.append(f'<text class="in" style="animation-delay:{.5 + i * .06:.2f}s" x="{tx}" y="{196 + i * 25}" font-size="15.5" fill="{t["text"]}" opacity=".85">{escape(line)}</text>')
+    body.append(f'<g class="in" style="animation-delay:.9s">{chips(t, tx, 352, p["tags"], W - 28)}</g>')
+    body.append(f'<g class="in" style="animation-delay:1s">{visit(t, tx, 398)}</g>')
+    return svg(W, H, "\n".join(body), card_style(W), card_defs(t))
+
+
+def tile(t, p):
+    """Half-width card: browser screenshot on top, details below."""
+    W, H = 590, 520
+    sh = 330
+    body = [f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{t["bg"]}" stroke="{t["border"]}"/>',
+            browser(t, 20, 20, W - 40, sh, p)]
+    y = 20 + sh + 40
+    body.append(f'<text class="in" style="animation-delay:.2s" x="24" y="{y}" font-size="22" font-weight="800" fill="{t["text"]}">{escape(p["name"])}</text>')
+    for i, line in enumerate(wrap(p["desc"], 68, 2)):
+        body.append(f'<text class="in" style="animation-delay:{.3 + i * .06:.2f}s" x="24" y="{y + 28 + i * 21}" font-size="14" fill="{t["text"]}" opacity=".8">{escape(line)}</text>')
+    body.append(f'<g class="in" style="animation-delay:.5s">{chips(t, 24, H - 52, p["tags"], W - 150)}{visit(t, W - 136, H - 56)}</g>')
+    return svg(W, H, "\n".join(body), card_style(W), card_defs(t))
 
 
 # --------------------------------------------------------------------------- footer
@@ -421,9 +554,11 @@ def main():
         write("terminal", name, terminal(theme))
         write("stats", name, stats(theme, data))
         write("footer", name, footer(theme))
-        for r in data["projects"]:
-            write(f"project-{r['name']}", name, project(theme, r))
-    print(json.dumps({k: v for k, v in data.items() if k not in ("weeks", "projects")}, default=str))
+        write(f"work-{WORK[0]['slug']}", name, spotlight(theme, WORK[0]))
+        for p in WORK[1:]:
+            write(f"work-{p['slug']}", name, tile(theme, p))
+        write("work-more", name, cta(theme))
+    print(json.dumps({k: v for k, v in data.items() if k != "weeks"}, default=str))
 
 
 if __name__ == "__main__":

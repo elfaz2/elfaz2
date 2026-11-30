@@ -44,7 +44,7 @@
       <text x="108" y="92" font-size="14" font-weight="600" fill="#1f2328">Available for remote &amp; freelance work</text>
     </g>
 <text class="up" style="animation-delay:.25s" x="66" y="190" font-size="78" font-weight="800" letter-spacing="-2" fill="url(#name)">Elfaz Aklilu</text>
-<text class="up" style="animation-delay:.4s" x="70" y="238" font-size="24" font-weight="500" fill="#1f2328" opacity=".9">Fullstack Developer · Laravel · Vue · Nuxt</text>
+<text class="up" style="animation-delay:.4s" x="70" y="238" font-size="24" font-weight="500" fill="#1f2328" opacity=".9">Senior Full-Stack Engineer · Laravel · Vue · Nuxt</text>
 <g class="up" style="animation-delay:.55s"><text class="m" x="70" y="290" font-size="22" fill="#59636e">&gt; I build </text>
 <text class="m w" style="animation-delay:0s" x="202.0" y="290" font-size="22" font-weight="700" fill="#059669">Laravel APIs<tspan class="cur" fill="#059669">_</tspan></text>
 <text class="m w" style="animation-delay:3s" x="202.0" y="290" font-size="22" font-weight="700" fill="#059669">Vue &amp; Nuxt apps<tspan class="cur" fill="#059669">_</tspan></text>
@@ -56,10 +56,10 @@
           <text class="m" x="84" y="341" font-size="14" fill="#1f2328">8+ years</text></g>
 <g class="up" style="animation-delay:0.82s">
           <rect x="175.2" y="320" width="129" height="32" rx="8" fill="#f6f8fa" fill-opacity=".85" stroke="#d0d7de"/>
-          <text class="m" x="189.2" y="341" font-size="14" fill="#1f2328">30+ projects</text></g>
+          <text class="m" x="189.2" y="341" font-size="14" fill="#1f2328">20+ products</text></g>
 <g class="up" style="animation-delay:0.94s">
-          <rect x="314.0" y="320" width="188" height="32" rx="8" fill="#f6f8fa" fill-opacity=".85" stroke="#d0d7de"/>
-          <text class="m" x="328.0" y="341" font-size="14" fill="#1f2328">Addis Ababa · GMT+3</text></g>
+          <rect x="314.0" y="320" width="272" height="32" rx="8" fill="#f6f8fa" fill-opacity=".85" stroke="#d0d7de"/>
+          <text class="m" x="328.0" y="341" font-size="14" fill="#1f2328">Founder @ Cosmic Technologies</text></g>
 <g class="card"><g class="up" style="animation-delay:.5s">
 <rect x="720" y="50" width="420" height="318" rx="16" fill="#f6f8fa" fill-opacity=".92" stroke="url(#edge)" stroke-width="1.5"/>
 <circle cx="742" cy="72" r="6" fill="#ff5f57"/>

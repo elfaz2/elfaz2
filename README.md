@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/elfaz-aklilu-bb2977193"><img src="https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="https://elfazaklilu.com"><img src="https://img.shields.io/badge/Website-elfazaklilu.com-7c3aed?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"/></a>
   <a href="https://github.com/elfaz2?tab=repositories"><img src="https://img.shields.io/badge/Repositories-Explore-10b981?style=flat-square&logo=github&logoColor=white" alt="Repositories"/></a>
   <img src="https://komarev.com/ghpvc/?username=elfaz2&color=3b82f6&style=flat-square&label=Profile+views" alt="Profile views"/>
 </p>
@@ -37,20 +38,15 @@
 ## 🚀 Featured work
 
 <p align="center">
-<a href="https://github.com/elfaz2/vue-3d-dice-roller">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-vue-3d-dice-roller-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-vue-3d-dice-roller-light.svg">
-  <img alt="vue-3d-dice-roller" src="assets/project-vue-3d-dice-roller-dark.svg" width="49%">
-</picture>
-</a>
-<a href="https://github.com/elfaz2/bemo-draggable-task">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-bemo-draggable-task-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-bemo-draggable-task-light.svg">
-  <img alt="bemo-draggable-task" src="assets/project-bemo-draggable-task-dark.svg" width="49%">
-</picture>
-</a>
+<a href="https://gebeta.one"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-gebeta-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-gebeta-light.svg"><img alt="Gebeta RMS — The operating system for restaurants, hotels and service businesses" src="assets/work-gebeta-dark.svg" width="100%"></picture></a>
+<br/>
+<a href="https://www.plr.me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-plr-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-plr-light.svg"><img alt="PLR.me — All-in-one PLR content and AI creation hub for coaches" src="assets/work-plr-dark.svg" width="49%"></picture></a> <a href="https://drcs.unhcr-eth.org"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-drcs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-drcs-light.svg"><img alt="UNHCR Ethiopia DRCS — Digital Request and Complaint System that lets refugees and asylum-seekers in Ethiopia submit complaints, service requests and book appointments" src="assets/work-drcs-dark.svg" width="49%"></picture></a>
+<br/>
+<a href="https://gebtual.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-gebtual-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-gebtual-light.svg"><img alt="Gebtual — Payment verification" src="assets/work-gebtual-dark.svg" width="49%"></picture></a> <a href="https://bekurguide.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-bekur-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-bekur-light.svg"><img alt="Bekur Guide — Hospitality guide for Addis Ababa" src="assets/work-bekur-dark.svg" width="49%"></picture></a>
+<br/>
+<a href="https://ethiogames.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-ethiogames-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-ethiogames-light.svg"><img alt="Ethio Games — Online games platform" src="assets/work-ethiogames-dark.svg" width="49%"></picture></a> <a href="https://escaperoom.brooklynpartners.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-escaperoom-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-escaperoom-light.svg"><img alt="Brooklyn Partners Escape Room — Cyber escape room" src="assets/work-escaperoom-dark.svg" width="49%"></picture></a>
+<br/>
+<a href="https://challenges.brooklynpartners.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-challenges-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-challenges-light.svg"><img alt="Brooklyn Partners Challenges — Cyber Security Community" src="assets/work-challenges-dark.svg" width="49%"></picture></a> <a href="https://elfazaklilu.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-more-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-more-light.svg"><img alt="More work — More on elfazaklilu" src="assets/work-more-dark.svg" width="49%"></picture></a>
 </p>
 
 ## 📈 Activity
