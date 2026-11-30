@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="466" viewBox="0 0 1200 466" fill="none" role="img">
+<style>text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace} .cur{animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}</style>
+<defs><clipPath id="c0"><rect x="181.6" y="70.9" height="26" width="0"><animate attributeName="width" values="0.0;9.6;19.2;28.8;38.4;48.0;57.6" calcMode="discrete" begin="0.85s" dur="0.33s" fill="freeze"/></rect></clipPath><clipPath id="c2"><rect x="181.6" y="124.9" height="26" width="0"><animate attributeName="width" values="0.0;9.6;19.2;28.8;38.4;48.0;57.6;67.2;76.8;86.4;96.0;105.6;115.2;124.8" calcMode="discrete" begin="1.90s" dur="0.71s" fill="freeze"/></rect></clipPath><clipPath id="c8"><rect x="181.6" y="286.9" height="26" width="0"><animate attributeName="width" values="0.0;9.6;19.2;28.8;38.4;48.0;57.6;67.2;76.8;86.4;96.0;105.6;115.2;124.8;134.4;144.0;153.6;163.2;172.8;182.4;192.0;201.6;211.2;220.8;230.4;240.0;249.6;259.2;268.8;278.4;288.0;297.6;307.2;316.8;326.4;336.0" calcMode="discrete" begin="3.82s" dur="1.93s" fill="freeze"/></rect></clipPath></defs>
+<rect x=".5" y=".5" width="1199" height="465" rx="14" fill="#0d1117" stroke="#30363d"/>
+<path d="M14 .5H1186a13.5 13.5 0 0 1 13.5 13.5V44H.5V14A13.5 13.5 0 0 1 14 .5Z" fill="#161b22"/>
+<line x1="0" x2="1200" y1="44" y2="44" stroke="#30363d"/>
+<circle cx="22" cy="22" r="6.5" fill="#ff5f57"/>
+<circle cx="42" cy="22" r="6.5" fill="#febc2e"/>
+<circle cx="62" cy="22" r="6.5" fill="#28c840"/>
+<text x="600.0" y="27" font-size="13" fill="#8b949e" text-anchor="middle">elfaz@addis: ~ — zsh</text>
+<g opacity="0"><set attributeName="opacity" to="1" begin="0.60s" fill="freeze"/><text x="28" y="88.9" font-size="16" xml:space="preserve"><tspan fill="#10b981" font-weight="700">elfaz@addis</tspan><tspan fill="#3b82f6"> ~</tspan><tspan fill="#e6edf3"> $ </tspan></text>
+<text x="181.6" y="88.9" font-size="16" fill="#e6edf3" clip-path="url(#c0)">whoami</text></g>
+<text x="28" y="115.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#10b981">Elfaz Aklilu</tspan><tspan fill="#e6edf3"> — Fullstack Developer (Laravel · Vue · Nuxt)</tspan><set attributeName="opacity" to="1" begin="1.53s" fill="freeze"/></text>
+<g opacity="0"><set attributeName="opacity" to="1" begin="1.65s" fill="freeze"/><text x="28" y="142.9" font-size="16" xml:space="preserve"><tspan fill="#10b981" font-weight="700">elfaz@addis</tspan><tspan fill="#3b82f6"> ~</tspan><tspan fill="#e6edf3"> $ </tspan></text>
+<text x="181.6" y="142.9" font-size="16" fill="#e6edf3" clip-path="url(#c2)">cat about.yml</text></g>
+<text x="28" y="169.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#3b82f6">experience</tspan><tspan fill="#e6edf3">: 8+ years, 30+ projects shipped</tspan><set attributeName="opacity" to="1" begin="2.96s" fill="freeze"/></text>
+<text x="28" y="196.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#3b82f6">focus</tspan><tspan fill="#e6edf3">:      SaaS, restaurant &amp; food-ordering platforms, dashboards</tspan><set attributeName="opacity" to="1" begin="3.08s" fill="freeze"/></text>
+<text x="28" y="223.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#3b82f6">backend</tspan><tspan fill="#e6edf3">:    Laravel, PHP, MySQL, PostgreSQL, Redis, queues</tspan><set attributeName="opacity" to="1" begin="3.21s" fill="freeze"/></text>
+<text x="28" y="250.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#3b82f6">frontend</tspan><tspan fill="#e6edf3">:   Vue 3, Nuxt, TypeScript, Tailwind</tspan><set attributeName="opacity" to="1" begin="3.33s" fill="freeze"/></text>
+<text x="28" y="277.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#3b82f6">based_in</tspan><tspan fill="#e6edf3">:   Addis Ababa, Ethiopia — working with teams worldwide</tspan><set attributeName="opacity" to="1" begin="3.45s" fill="freeze"/></text>
+<g opacity="0"><set attributeName="opacity" to="1" begin="3.57s" fill="freeze"/><text x="28" y="304.9" font-size="16" xml:space="preserve"><tspan fill="#10b981" font-weight="700">elfaz@addis</tspan><tspan fill="#3b82f6"> ~</tspan><tspan fill="#e6edf3"> $ </tspan></text>
+<text x="181.6" y="304.9" font-size="16" fill="#e6edf3" clip-path="url(#c8)">php artisan deploy --env=production</text></g>
+<text x="28" y="331.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#8b949e">  ▸ building assets ........ </tspan><tspan fill="#10b981">done</tspan><set attributeName="opacity" to="1" begin="6.09s" fill="freeze"/></text>
+<text x="28" y="358.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#8b949e">  ▸ running migrations ..... </tspan><tspan fill="#10b981">done</tspan><set attributeName="opacity" to="1" begin="6.21s" fill="freeze"/></text>
+<text x="28" y="385.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#8b949e">  ▸ warming caches ......... </tspan><tspan fill="#10b981">done</tspan><set attributeName="opacity" to="1" begin="6.33s" fill="freeze"/></text>
+<text x="28" y="412.9" font-size="16" opacity="0" xml:space="preserve"><tspan fill="#10b981">  ✓ deployed.</tspan><tspan fill="#e6edf3"> Let&#x27;s build something great together.</tspan><set attributeName="opacity" to="1" begin="6.45s" fill="freeze"/></text>
+<g opacity="0"><set attributeName="opacity" to="1" begin="6.57s" fill="freeze"/><text x="28" y="439.9" font-size="16" xml:space="preserve"><tspan fill="#10b981" font-weight="700">elfaz@addis</tspan><tspan fill="#3b82f6"> ~</tspan><tspan fill="#e6edf3"> $ </tspan></text>
+<rect class="cur" x="181.6" y="425.9" width="9" height="18" fill="#10b981"/></g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" fill="none" role="img">
+<style>
+    .orb{animation:drift 14s ease-in-out infinite alternate}
+    .o2{animation-duration:18s;animation-delay:-6s} .o3{animation-duration:22s;animation-delay:-11s}
+    @keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(60px,-30px)}100%{transform:translate(-40px,40px)}}
+    .card{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .ln{opacity:0;animation:in .5s ease-out forwards}
+    @keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+    .up{opacity:0;animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    .w{opacity:0;animation:rot 12s infinite}
+    @keyframes rot{0%{opacity:0;transform:translateY(14px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-14px)}}
+    .cur{animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif} .m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+    </style>
+<defs>
+    <clipPath id="clip"><rect width="1200" height="420" rx="24"/></clipPath>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#8b949e" opacity=".35"/></pattern>
+    <linearGradient id="name" x1="0" x2="1">
+      <stop offset="0" stop-color="#10b981"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#a78bfa"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-0.5 0;0.5 0;-0.5 0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="spread" spreadMethod="reflect" x1="0" x2=".5"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".7"/><stop offset=".5" stop-color="#30363d" stop-opacity=".2"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".7"/></linearGradient>
+    </defs>
+<g clip-path="url(#clip)">
+<rect width="1200" height="420" fill="#0d1117"/>
+<g filter="url(#blur)" opacity="0.55">
+<circle class="orb" cx="180" cy="90" r="190" fill="#10b981"/>
+<circle class="orb o2" cx="1040" cy="360" r="210" fill="#3b82f6"/>
+<circle class="orb o3" cx="640" cy="-40" r="170" fill="#a78bfa"/>
+</g>
+<rect width="1200" height="420" fill="url(#dots)"/>
+<g class="up" style="animation-delay:.1s">
+      <rect x="70" y="70" width="318" height="34" rx="17" fill="#10b981" fill-opacity=".12" stroke="#10b981" stroke-opacity=".45"/>
+      <circle cx="92" cy="87" r="5" fill="#10b981"/>
+      <circle cx="92" cy="87" r="5" fill="none" stroke="#10b981" stroke-width="2">
+        <animate attributeName="r" values="5;13" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".9;0" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="108" y="92" font-size="14" font-weight="600" fill="#e6edf3">Available for remote &amp; freelance work</text>
+    </g>
+<text class="up" style="animation-delay:.25s" x="66" y="190" font-size="78" font-weight="800" letter-spacing="-2" fill="url(#name)">Elfaz Aklilu</text>
+<text class="up" style="animation-delay:.4s" x="70" y="238" font-size="24" font-weight="500" fill="#e6edf3" opacity=".9">Fullstack Developer · Laravel · Vue · Nuxt</text>
+<g class="up" style="animation-delay:.55s"><text class="m" x="70" y="290" font-size="22" fill="#8b949e">&gt; I build </text>
+<text class="m w" style="animation-delay:0s" x="202.0" y="290" font-size="22" font-weight="700" fill="#10b981">Laravel APIs<tspan class="cur" fill="#10b981">_</tspan></text>
+<text class="m w" style="animation-delay:3s" x="202.0" y="290" font-size="22" font-weight="700" fill="#10b981">Vue &amp; Nuxt apps<tspan class="cur" fill="#10b981">_</tspan></text>
+<text class="m w" style="animation-delay:6s" x="202.0" y="290" font-size="22" font-weight="700" fill="#10b981">SaaS platforms<tspan class="cur" fill="#10b981">_</tspan></text>
+<text class="m w" style="animation-delay:9s" x="202.0" y="290" font-size="22" font-weight="700" fill="#10b981">products that ship<tspan class="cur" fill="#10b981">_</tspan></text>
+</g>
+<g class="up" style="animation-delay:0.70s">
+          <rect x="70" y="320" width="95" height="32" rx="8" fill="#161b22" fill-opacity=".85" stroke="#30363d"/>
+          <text class="m" x="84" y="341" font-size="14" fill="#e6edf3">8+ years</text></g>
+<g class="up" style="animation-delay:0.82s">
+          <rect x="175.2" y="320" width="129" height="32" rx="8" fill="#161b22" fill-opacity=".85" stroke="#30363d"/>
+          <text class="m" x="189.2" y="341" font-size="14" fill="#e6edf3">30+ projects</text></g>
+<g class="up" style="animation-delay:0.94s">
+          <rect x="314.0" y="320" width="188" height="32" rx="8" fill="#161b22" fill-opacity=".85" stroke="#30363d"/>
+          <text class="m" x="328.0" y="341" font-size="14" fill="#e6edf3">Addis Ababa · GMT+3</text></g>
+<g class="card"><g class="up" style="animation-delay:.5s">
+<rect x="720" y="50" width="420" height="318" rx="16" fill="#161b22" fill-opacity=".92" stroke="url(#edge)" stroke-width="1.5"/>
+<circle cx="742" cy="72" r="6" fill="#ff5f57"/>
+<circle cx="760" cy="72" r="6" fill="#febc2e"/>
+<circle cx="778" cy="72" r="6" fill="#28c840"/>
+<text class="m" x="930.0" y="77" font-size="12" fill="#8b949e" text-anchor="middle">~/projects/orders</text>
+<line x1="720" x2="1140" y1="94" y2="94" stroke="#30363d"/>
+<text class="m ln" style="animation-delay:1.00s" x="742" y="124" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 1  </tspan><tspan fill="#8b949e">// routes/api.php</tspan></text>
+<text class="m ln" style="animation-delay:1.25s" x="742" y="148" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 2  </tspan><tspan fill="#d2a8ff">Route</tspan><tspan fill="#e6edf3">::</tspan><tspan fill="#d2a8ff">apiResource</tspan><tspan fill="#e6edf3">(</tspan><tspan fill="#a5d6ff">&#x27;orders&#x27;</tspan><tspan fill="#e6edf3">,</tspan></text>
+<text class="m ln" style="animation-delay:1.50s" x="742" y="172" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 3  </tspan><tspan fill="#e6edf3">    OrderController::</tspan><tspan fill="#ff7b72">class</tspan><tspan fill="#e6edf3">);</tspan></text>
+<text class="m ln" style="animation-delay:1.75s" x="742" y="196" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 4  </tspan></text>
+<text class="m ln" style="animation-delay:2.00s" x="742" y="220" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 5  </tspan><tspan fill="#8b949e">&lt;!-- OrderBoard.vue --&gt;</tspan></text>
+<text class="m ln" style="animation-delay:2.25s" x="742" y="244" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 6  </tspan><tspan fill="#7ee787">&lt;script</tspan><tspan fill="#d2a8ff"> setup</tspan><tspan fill="#7ee787">&gt;</tspan></text>
+<text class="m ln" style="animation-delay:2.50s" x="742" y="268" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 7  </tspan><tspan fill="#ff7b72">const</tspan><tspan fill="#e6edf3"> { data } = </tspan><tspan fill="#ff7b72">await</tspan><tspan fill="#d2a8ff"> useFetch</tspan><tspan fill="#e6edf3">(</tspan><tspan fill="#a5d6ff">&#x27;/api/orders&#x27;</tspan><tspan fill="#e6edf3">)</tspan></text>
+<text class="m ln" style="animation-delay:2.75s" x="742" y="292" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 8  </tspan><tspan fill="#7ee787">&lt;/script&gt;</tspan></text>
+<text class="m ln" style="animation-delay:3.00s" x="742" y="316" font-size="13.5"><tspan fill="#8b949e" opacity=".5"> 9  </tspan></text>
+<text class="m ln" style="animation-delay:3.25s" x="742" y="340" font-size="13.5"><tspan fill="#8b949e" opacity=".5">10  </tspan><tspan fill="#8b949e">// ship it</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#7ee787">✓</tspan></text>
+</g></g>
+<rect x=".5" y=".5" width="1199" height="419" rx="24" stroke="#30363d" fill="none"/>
+</g>
+</svg>
