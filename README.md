@@ -74,11 +74,8 @@ status:   open_to_work
 ### 📊 GitHub stats
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=elfaz2&show_icons=true&rank_icon=github&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981" alt="GitHub stats"/>
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=elfaz2&layout=compact&langs_count=8&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981" alt="Top languages"/>
-</p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=elfaz2&theme=github-dark-blue&hide_border=true&background=0d1117&ring=10b981&fire=10b981&currStreakLabel=10b981" alt="Streak"/>
+  <img height="180" src="https://streak-stats.demolab.com?user=elfaz2&theme=github-dark-blue&hide_border=true&background=0d1117&ring=10b981&fire=10b981&currStreakLabel=10b981" alt="Streak"/>
+  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=elfaz2&layout=compact&langs_count=6&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&card_width=320" alt="Top languages"/>
 </p>
 
 <details>
