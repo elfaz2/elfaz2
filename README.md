@@ -60,16 +60,21 @@ status:   open_to_work
 
 ### 🚀 Featured projects
 
-<p align="center">
-  <a href="https://github.com/elfaz2/vue-3d-dice-roller"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=elfaz2&repo=vue-3d-dice-roller&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981" alt="vue-3d-dice-roller"/></a>
-  <a href="https://github.com/elfaz2/laravel-11-nuxt-boilerplate"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=elfaz2&repo=laravel-11-nuxt-boilerplate&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981" alt="laravel-11-nuxt-boilerplate"/></a>
-  <a href="https://github.com/elfaz2/bemo-draggable-task"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=elfaz2&repo=bemo-draggable-task&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981" alt="bemo-draggable-task"/></a>
-</p>
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/elfaz2/laravel-11-nuxt-boilerplate"><img width="100%" src="https://github-readme-stats.vercel.app/api/pin/?username=elfaz2&repo=laravel-11-nuxt-boilerplate&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981&description_lines_count=2" alt="laravel-11-nuxt-boilerplate"/></a></td>
+<td width="50%" valign="top"><a href="https://github.com/elfaz2/vue-3d-dice-roller"><img width="100%" src="https://github-readme-stats.vercel.app/api/pin/?username=elfaz2&repo=vue-3d-dice-roller&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981&description_lines_count=2" alt="vue-3d-dice-roller"/></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/elfaz2/bemo-draggable-task"><img width="100%" src="https://github-readme-stats.vercel.app/api/pin/?username=elfaz2&repo=bemo-draggable-task&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981&description_lines_count=2" alt="bemo-draggable-task"/></a></td>
+<td width="50%" valign="top" align="center"><br/><a href="https://github.com/elfaz2?tab=repositories"><img src="https://img.shields.io/badge/See%20all%20repositories-10b981?style=for-the-badge&logo=github&logoColor=white" alt="All repos"/></a></td>
+</tr>
+</table>
 
 ### 📊 GitHub stats
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=elfaz2&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981" alt="GitHub stats"/>
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=elfaz2&show_icons=true&rank_icon=github&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981" alt="GitHub stats"/>
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=elfaz2&layout=compact&langs_count=8&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=10b981" alt="Top languages"/>
 </p>
 <p align="center">
